@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  gestaurante-front:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_HOST=https://gestaurante-back.orkestr.run
+      - VITE_CLOUDINARY_CLOUD_NAME=dfhtelvmc
+    container_name: gestaurante-front
+
+  # Descomenta esto si quieres correr el back localmente también
+  # gestaurante-back:
+  #   build:
+  #     context: ../gestaurante-back
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3001:3000"
+  #   environment:
+  #     - ASPNETCORE_URLS=http://+:3000
+  #     - DATABASE_URL=postgresql://user:password@postgres:5432/gestaurante
+  #     - JWT_SECRET=your-secret-key
+  #   container_name: gestaurante-back
+  #   depends_on:
+  #     - postgres
+  #
+  # postgres:
+  #   image: postgres:17-alpine
+  #   environment:
+  #     - POSTGRES_USER=user
+  #     - POSTGRES_PASSWORD=password
+  #     - POSTGRES_DB=gestaurante
+  #   ports:
+  #     - "5432:5432"
+  #   container_name: gestaurante-postgres

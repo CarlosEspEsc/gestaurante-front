@@ -1,5 +1,153 @@
 # gestaurante-front
-Front-end de la Aplicación de Gestaurante
+
+Front-end de la Aplicación de Gestaurante - React + Vite SPA
+
+## 🚀 Inicio Rápido
+
+### Desarrollo Local
+
+```bash
+npm install
+npm run dev
+```
+
+Abre http://localhost:5173
+
+### Testing con Docker
+
+```bash
+./run-local.sh http://localhost:3000 3000
+```
+
+Abre http://localhost:3000
+
+### Despliegue en Orkestr
+
+Lee [QUICK_START.md](./QUICK_START.md) para una guía rápida.
+
+Lee [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md) para instrucciones detalladas.
+
+## 📋 Variantes de Rutas
+
+La aplicación tiene tres áreas principales:
+
+### 🏠 Cliente Público
+- Home
+- Catálogo de platos
+- Menú QR por mesa
+- Pedido online
+- Cuenta de cliente
+- Historial de pedidos
+
+### 👨‍💼 Staff
+- Dashboard
+- Gestión de mesas
+- Pedidos en cocina/sala
+- Pedidos online
+- Facturas
+- Clientes
+
+### 🔧 Admin
+- Dashboard administrativo
+- Gestión de empleados
+- CRUD de platos
+- CRUD de categorías e ingredientes
+- Facturas y reportes
+
+## 📚 Documentación
+
+- **[QUICK_START.md](./QUICK_START.md)** - Guía rápida de despliegue
+- **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Checklist detallado
+- **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Documentación completa
+- **[AGENTS.md](./AGENTS.md)** - Arquitectura del proyecto
+
+## 🛠 Stack Técnico
+
+- **React 19** - Framework UI
+- **Vite** - Build tool y dev server
+- **React Router v7** - Enrutamiento
+- **Vitest + MSW** - Testing
+- **ESLint** - Code quality
+- **Cloudinary** - Gestión de imágenes
+
+## 🌍 Variables de Entorno
+
+### Desarrollo
+```env
+VITE_API_HOST=http://localhost:3000
+VITE_CLOUDINARY_CLOUD_NAME=dfhtelvmc
+```
+
+### Producción (Orkestr)
+```env
+VITE_API_HOST=https://gestaurante-back.orkestr.run
+VITE_CLOUDINARY_CLOUD_NAME=dfhtelvmc
+```
+
+## 📦 Scripts
+
+```bash
+npm run dev          # Desarrollo local
+npm run build        # Build para producción
+npm run preview      # Preview de la build
+npm run test         # Tests
+npm run test:run     # Tests de una sola pasada
+npm run lint         # ESLint
+```
+
+## 🐳 Docker
+
+```bash
+# Build imagen
+docker build -t gestaurante-front .
+
+# Ejecutar localmente
+docker run -p 3000:3000 gestaurante-front
+
+# Ejecutar con script
+./run-local.sh http://localhost:3000 3000
+```
+
+## 🔗 Conexión con Backend
+
+El frontend se conecta automáticamente al backend usando la variable `VITE_API_HOST`:
+
+- En desarrollo: `http://localhost:3000`
+- En Orkestr: `https://gestaurante-back.orkestr.run`
+
+## ✨ Estado del Proyecto
+
+### Completado ✅
+- Autenticación de empleados y clientes
+- Catálogo público
+- Menú QR por mesa
+- Pedido online
+- Paneles de staff
+- Facturación básica
+
+### En Desarrollo 🚧
+- Panel separado para cocina
+- Mejoras en UX
+
+## 🆘 Troubleshooting
+
+### "Cannot connect to API"
+1. Verifica que `VITE_API_HOST` está correcto
+2. Comprueba que el backend está online
+3. Abre la consola (F12) para ver el error exacto
+
+### "Images not loading"
+1. Verifica `VITE_CLOUDINARY_CLOUD_NAME` es correcto
+2. Comprueba que las imágenes están en Cloudinary
+
+## 📞 Soporte
+
+Para más detalles, consulta:
+- [AGENTS.md](./AGENTS.md) - Estructura del código
+- [DEPLOYMENT.md](./DEPLOYMENT.md) - Troubleshooting
+- Backend: [https://gestaurante-back.orkestr.run](https://gestaurante-back.orkestr.run)
+
+---
 
 ## Plan pendiente: paneles internos
 
